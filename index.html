@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindSync Stress Screening</title>
+<meta name="claude:search" content="A stress self-check for university students with three pages. The user answers 15 questions and sees a stress level, pressure by area, the answers that moved the result, and advice with sources. Other pages show model test results and the research behind each part. Clean white layout with blue accents.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">MindSync <span>Stress Screening</span></div>
+  <nav>
+    <button class="tab active" data-page="user">User Information</button>
+    <button class="tab" data-page="model">Model Information</button>
+  </nav>
+</header>
+<main>
+  <section id="user" class="page active">
+    <h1>How stressed am I?</h1>
+    <p class="lead">Answer 15 short questions. It takes about three minutes. Your answers stay on this page and are not sent anywhere.</p>
+    <form id="form">
+      <div class="part">
+        <h2>About you (optional)</h2>
+        <p class="note">You can leave these empty. They are not saved or sent anywhere; they only appear on your result and on the PDF.</p>
+        <div class="fields">
+          <label class="field">Name
+            <input type="text" id="user_name" autocomplete="name" maxlength="60">
+          </label>
+          <label class="field">Gmail
+            <input type="email" id="user_email" autocomplete="email" placeholder="name@gmail.com">
+          </label>
+          <label class="field">Phone number
+            <input type="tel" id="user_phone" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="01XXXXXXXXX">
+          </label>
+          <label class="field">Gender
+            <select id="user_gender">
+              <option value="">Prefer not to say</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="part">
+        <h2>Part 1: The last month</h2>
+        <div id="pss"></div>
+      </div>
+      <div class="part">
+        <h2>Part 2: Your study, sleep and social life</h2>
+        <div id="causes"></div>
+      </div>
+      <p id="missing" class="warn" hidden>Please answer all 15 questions.</p>
+      <button type="submit" class="primary">Show my result</button>
+    </form>
+    <div id="result" hidden></div>
+    <p class="safety" id="safety"></p>
+  </section>
+  <section id="model" class="page"></section>
+</main>
+<footer>Sonargaon University, Department of CSE, thesis project. Screening only, not a diagnosis.</footer>
+<script src="model_export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
