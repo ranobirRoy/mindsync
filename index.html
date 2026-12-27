@@ -20,15 +20,23 @@
     <h1>How stressed am I?</h1>
     <p class="lead">Answer 15 short questions. It takes about three minutes. Your answers stay on this page and are not sent anywhere.</p>
     <form id="form" novalidate>
-      <div class="part">
+      <div class="part about">
         <h2>About you (optional)</h2>
         <p class="note">You can leave these empty. They are not saved or sent anywhere; they only appear on your result and on the PDF.</p>
         <div class="fields">
           <label class="field">Name
             <input type="text" id="user_name" autocomplete="name" maxlength="60">
           </label>
-          <label class="field">Gmail
-            <input type="email" id="user_email" autocomplete="email" placeholder="name@gmail.com">
+          <label class="field" id="email_field">Gmail
+            <input type="email" id="user_email" autocomplete="email" placeholder="name@gmail.com" aria-describedby="email_error">
+            <span id="email_error" class="field-error" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="7.2" y="3.8" width="1.6" height="5.4" rx=".8" fill="currentColor"/>
+                <circle cx="8" cy="11.6" r="1" fill="currentColor"/>
+              </svg>
+              Please use a valid Gmail of the format example@gmail.com
+            </span>
           </label>
           <label class="field">Phone number
             <input type="tel" id="user_phone" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="01XXXXXXXXX">
