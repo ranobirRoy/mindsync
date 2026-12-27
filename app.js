@@ -50,8 +50,9 @@ const el = (tag, attrs = {}, html = "") => { const e = document.createElement(ta
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = v => Math.round(v * 100) + "%";
 function table(headers, rows, cls = () => "") {
-  return `<table><tr>${headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` +
-    rows.map(r => `<tr class="${cls(r)}">${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</table>";
+  // The wrapper lets a wide table scroll sideways on a phone instead of widening the page.
+  return `<div class="table-wrap"><table><tr>${headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr class="${cls(r)}">${r.map(c => `<td${/^[\d<]/.test(String(c)) ? ' class="num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("") + "</table></div>";
 }
 function question(name, number, text, options, area) {
   const box = el("div", { className: "q" });
@@ -82,6 +83,22 @@ M.pss_questions.forEach((q, i) => document.getElementById("pss").appendChild(que
 M.cause_questions.forEach((q, i) => document.getElementById("causes").appendChild(question(q.id, i + 5, q.text, q.options, q.area)));
 document.getElementById("safety").textContent = M.safety;
 
+// Gmail check (Google's rules): 6 to 30 characters before @gmail.com, only a-z, 0-9 and dots,
+// no dot at the start or end and no two dots in a row. An empty field is fine because it is optional.
+function gmailOk(value) {
+  const v = value.trim().toLowerCase();
+  if (!v) return true;
+  const m = v.match(/^([a-z0-9.]{6,30})@gmail\.com$/);
+  return Boolean(m) && !/^\.|\.$|\.\./.test(m[1]);
+}
+const emailBox = document.getElementById("user_email");
+emailBox.addEventListener("input", () => {
+  if (gmailOk(emailBox.value)) {
+    document.getElementById("email_error").hidden = true;
+    emailBox.classList.remove("bad");
+  }
+});
+
 document.getElementById("form").addEventListener("submit", ev => {
   ev.preventDefault();
   const pick = name => { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? Number(c.value) : null; };
@@ -92,6 +109,12 @@ document.getElementById("form").addEventListener("submit", ev => {
   missed.forEach(b => b.classList.add("missing"));
   document.getElementById("missing").hidden = !missed.length;
   if (missed.length) { missed[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (!gmailOk(emailBox.value)) {
+    document.getElementById("email_error").hidden = false;
+    emailBox.classList.add("bad");
+    emailBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   const person = {
     Name: document.getElementById("user_name").value.trim(),
     Gmail: document.getElementById("user_email").value.trim(),

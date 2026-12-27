@@ -509,14 +509,49 @@ footer {
     padding: 4px 14px 14px;
   }
 
+
+  .shap-row {
+    grid-template-columns: 1fr 52px;
+    gap: 4px 10px;
+  }
+
+  .shap-row > span:first-child {
+    grid-column: 1 / -1;
+  }
+
   .bar-row {
-    grid-template-columns: 100px 1fr 120px;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+  nav .tab {
+    padding: 8px 12px;
     font-size: 14px;
   }
 
-  .shap-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .brand {
+    font-size: 20px;
+  }
+
+  .report-head .secondary {
+    width: 100%;
+  }
+
+  .opts label {
+    font-size: 15px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 8px 8px;
   }
 
   .figs {
@@ -690,4 +725,37 @@ header.hidden {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 10px 0;
+}
+
+.table-wrap table {
+  margin: 0;
+}
+
+.refs p {
+  overflow-wrap: anywhere;
+}
+
+.field-error {
+  color: var(--high);
+  font-size: 13.5px;
+}
+
+.field input.bad {
+  border-color: var(--high);
+  background: #fdf3f0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+td.num {
+  white-space: nowrap;
 }
