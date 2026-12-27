@@ -92,11 +92,14 @@ function gmailOk(value) {
   return Boolean(m) && !/^\.|\.$|\.\./.test(m[1]);
 }
 const emailBox = document.getElementById("user_email");
+function showGmailError(on) {
+  document.getElementById("email_field").classList.toggle("invalid", on);
+  document.getElementById("email_error").hidden = !on;
+  if (on) emailBox.setAttribute("aria-invalid", "true");
+  else emailBox.removeAttribute("aria-invalid");
+}
 emailBox.addEventListener("input", () => {
-  if (gmailOk(emailBox.value)) {
-    emailBox.classList.remove("bad");
-    emailBox.removeAttribute("aria-invalid");
-  }
+  if (gmailOk(emailBox.value)) showGmailError(false);
 });
 
 document.getElementById("form").addEventListener("submit", ev => {
@@ -110,9 +113,8 @@ document.getElementById("form").addEventListener("submit", ev => {
   document.getElementById("missing").hidden = !missed.length;
   if (missed.length) { missed[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   if (!gmailOk(emailBox.value)) {
-    // An invalid Gmail only turns the field red; the result waits until it is fixed or emptied.
-    emailBox.classList.add("bad");
-    emailBox.setAttribute("aria-invalid", "true");
+    // An invalid Gmail turns the field red with a short message; the result waits until it is fixed or emptied.
+    showGmailError(true);
     emailBox.scrollIntoView({ behavior: "smooth", block: "center" });
     emailBox.focus({ preventScroll: true });
     return;

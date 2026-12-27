@@ -1,33 +1,33 @@
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Tinos";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  src: url("fonts/tinos-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Serif 4";
+  font-family: "Tinos";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  src: url("fonts/tinos-latin-700-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Tinos";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
+  src: url("fonts/tinos-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Tinos";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/tinos-latin-700-italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -56,17 +56,18 @@
 
 :root {
   color-scheme: light;
-  --ink: #1d2a44;
-  --muted: #5d6878;
-  --line: #e4e8ec;
-  --field: #eef2f5;
-  --accent: #e59e6d;
-  --accent-dark: #c97b47;
-  --peach: #fbefe6;
-  --low: #4f8a66;
-  --mid: #d39a3a;
-  --high: #c4593c;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ink: #1f2329;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --field: #f3f4f6;
+  --accent: #ef4040;
+  --accent-dark: #d32f2f;
+  --peach: #fef2f2;
+  --low: #2e7d4f;
+  --mid: #d58512;
+  --high: #c62828;
+  /* Times New Roman where it is installed; Tinos (bundled, same letter widths) everywhere else, also offline */
+  --serif: "Times New Roman", "Tinos", Times, serif;
   --head: "Poppins", "Segoe UI", Arial, sans-serif;
 }
 
@@ -82,7 +83,7 @@ html {
 body {
   margin: 0;
   font-family: var(--serif);
-  font-size: 16.5px;
+  font-size: 17px;
   color: var(--ink);
   background: #ffffff;
   line-height: 1.55;
@@ -94,7 +95,7 @@ header {
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
   transition: transform .3s ease;
-  border-bottom: 2px solid #c9d0d8;
+  border-bottom: 1px solid var(--line);
   font-family: var(--head);
   padding: 18px 28px;
   min-height: 72px;
@@ -128,21 +129,22 @@ nav {
 .tab {
   font-family: var(--head);
   font-weight: 500;
-  border: 0;
-  background: var(--field);
+  border: 1px solid var(--line);
+  background: #fff;
   padding: 9px 16px;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 15px;
   color: var(--ink);
 }
 
 .tab:hover {
-  background: #e3e9ee;
+  background: var(--field);
 }
 
 .tab.active {
   background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
@@ -150,9 +152,7 @@ main {
   max-width: 960px;
   margin: 0 auto;
   padding: 28px 32px 40px;
-  background: #f7f9fb;
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  background: #fff;
   min-height: calc(100vh - 160px);
 }
 
@@ -184,9 +184,10 @@ h2 {
 .part {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 6px 24px 18px;
   margin: 24px 0;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, .05);
 }
 
 .part h2 {
@@ -197,7 +198,7 @@ h2 {
 
 .q {
   padding: 14px 0 16px;
-  border-bottom: 1px solid #f0f2f4;
+  border-bottom: 1px solid #f1f2f4;
 }
 
 .q:last-child {
@@ -222,9 +223,9 @@ h2 {
 }
 
 .opts label {
-  background: var(--field);
-  border: 1px solid transparent;
-  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   padding: 8px 14px;
   cursor: pointer;
   font-size: 15px;
@@ -233,7 +234,7 @@ h2 {
 }
 
 .opts label:hover {
-  background: #e5eaef;
+  background: var(--field);
 }
 
 .opts input {
@@ -254,11 +255,11 @@ h2 {
   background: var(--accent);
   color: #fff;
   border: 0;
-  border-radius: 4px;
-  padding: 15px 22px;
-  font-family: var(--serif);
-  font-size: 18px;
-  font-weight: 700;
+  border-radius: 6px;
+  padding: 14px 22px;
+  font-family: var(--head);
+  font-size: 17px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -287,7 +288,7 @@ input:focus-visible {
 .card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 18px 20px;
 }
 
@@ -322,8 +323,9 @@ input:focus-visible {
 }
 
 .alert {
-  background: #fbe9e3;
-  color: #7a2e1d;
+  background: var(--peach);
+  border: 1px solid #fecaca;
+  color: #991b1b;
   border-radius: 6px;
   padding: 13px 18px;
   margin-top: 16px;
@@ -402,10 +404,11 @@ input:focus-visible {
 }
 
 .tip {
-  background: var(--peach);
+  background: #fff;
+  border: 1px solid var(--line);
   padding: 13px 18px;
   margin: 10px 0;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .tip .src {
@@ -441,7 +444,7 @@ td {
 }
 
 th {
-  background: var(--field);
+  background: #f9fafb;
   font-weight: 600;
   border-bottom: 0;
 }
@@ -461,7 +464,7 @@ tr.used td {
   margin: 0;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 12px;
 }
 
@@ -606,25 +609,28 @@ header.hidden {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 15px;
+  font-family: var(--head);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #111827;
 }
 
 .field input,
 .field select {
-  font-family: var(--serif);
-  font-size: 16px;
+  font-family: var(--head);
+  font-size: 15px;
+  font-weight: 400;
   color: var(--ink);
-  background: var(--field);
-  border: 1px solid transparent;
-  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
   padding: 10px 12px;
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--accent);
-  background: #fff;
+  border-color: #9ca3af;
 }
 
 .report-head {
@@ -657,6 +663,7 @@ header.hidden {
 }
 
 .person {
+  font-family: var(--head);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
@@ -741,11 +748,34 @@ header.hidden {
   overflow-wrap: anywhere;
 }
 
-.field input.bad,
-.field input.bad:focus {
-  border: 2px solid var(--high);
-  background: #fdf3f0;
-  color: var(--high);
+.field.invalid {
+  color: var(--accent-dark);
+}
+
+.field.invalid input,
+.field.invalid input:focus {
+  border: 1.5px solid var(--accent-dark);
+}
+
+.field-error {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.field-error svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
 }
 
 img {
@@ -755,4 +785,18 @@ img {
 
 td.num {
   white-space: nowrap;
+}
+
+.about,
+.about h2 {
+  font-family: var(--head);
+}
+
+.about h2 {
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.about .note {
+  font-size: 13.5px;
 }
