@@ -94,8 +94,8 @@ function gmailOk(value) {
 const emailBox = document.getElementById("user_email");
 emailBox.addEventListener("input", () => {
   if (gmailOk(emailBox.value)) {
-    document.getElementById("email_error").hidden = true;
     emailBox.classList.remove("bad");
+    emailBox.removeAttribute("aria-invalid");
   }
 });
 
@@ -110,9 +110,11 @@ document.getElementById("form").addEventListener("submit", ev => {
   document.getElementById("missing").hidden = !missed.length;
   if (missed.length) { missed[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   if (!gmailOk(emailBox.value)) {
-    document.getElementById("email_error").hidden = false;
+    // An invalid Gmail only turns the field red; the result waits until it is fixed or emptied.
     emailBox.classList.add("bad");
+    emailBox.setAttribute("aria-invalid", "true");
     emailBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    emailBox.focus({ preventScroll: true });
     return;
   }
   const person = {
