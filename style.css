@@ -741,14 +741,11 @@ header.hidden {
   overflow-wrap: anywhere;
 }
 
-.field-error {
-  color: var(--high);
-  font-size: 13.5px;
-}
-
-.field input.bad {
-  border-color: var(--high);
+.field input.bad,
+.field input.bad:focus {
+  border: 2px solid var(--high);
   background: #fdf3f0;
+  color: var(--high);
 }
 
 img {
