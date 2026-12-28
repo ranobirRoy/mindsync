@@ -1,5 +1,5 @@
 window.MODEL = {
- "version": "MindSync App v5 (models and results from UI_Thesis_Code_v2, Reference_List_v4)",
+ "version": "MindSync App 18v2 (18 questions; models and results from UI_Thesis_Code_18v2, Reference_List_18v2)",
  "pss_options": [
   "Never",
   "Almost never",
@@ -139,6 +139,36 @@ window.MODEL = {
     "No"
    ],
    "pressure": "Yes"
+  },
+  {
+   "id": "Financial_difficulty",
+   "area": "Family and money",
+   "text": "Do you have financial difficulties?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "pressure": "Yes"
+  },
+  {
+   "id": "Family_conflict",
+   "area": "Family and money",
+   "text": "Is there conflict in your family?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "pressure": "Yes"
+  },
+  {
+   "id": "Parental_support_study",
+   "area": "Family and money",
+   "text": "Do your parents support your studies?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "pressure": "No"
   }
  ],
  "short_names": {
@@ -152,12 +182,16 @@ window.MODEL = {
   "Lonely_feel": "Feeling lonely",
   "Perception_social_life": "Social life",
   "Classmate_conflict": "Conflict with classmates",
-  "Fear_future_uncertainty": "Fear about the future"
+  "Fear_future_uncertainty": "Fear about the future",
+  "Financial_difficulty": "Financial difficulty",
+  "Family_conflict": "Conflict in the family",
+  "Parental_support_study": "Parental support for study"
  },
  "areas": [
   "Study",
   "Sleep and rest",
   "Social",
+  "Family and money",
   "Future"
  ],
  "level3_names": [
@@ -5183,7 +5217,10 @@ window.MODEL = {
    "Lonely_feel",
    "Perception_social_life",
    "Classmate_conflict",
-   "Fear_future_uncertainty"
+   "Fear_future_uncertainty",
+   "Financial_difficulty",
+   "Family_conflict",
+   "Parental_support_study"
   ],
   "mean": [
    0.846966,
@@ -5196,7 +5233,10 @@ window.MODEL = {
    0.670185,
    0.646438,
    0.237467,
-   0.796834
+   0.796834,
+   0.319261,
+   0.189974,
+   0.137203
   ],
   "scale": [
    0.360021,
@@ -5209,22 +5249,28 @@ window.MODEL = {
    0.470146,
    0.478075,
    0.425531,
-   0.402355
+   0.402355,
+   0.46619,
+   0.39228,
+   0.344062
   ],
   "coef": [
-   0.070986,
-   0.120301,
-   0.188331,
-   0.209367,
-   0.176962,
-   0.091418,
-   0.185227,
-   0.250871,
-   0.143393,
-   0.21038,
-   0.138461
+   0.001755,
+   0.191079,
+   0.367528,
+   0.373174,
+   0.259496,
+   0.118369,
+   0.363239,
+   0.489373,
+   0.199553,
+   0.459052,
+   0.232667,
+   -0.071297,
+   0.069328,
+   -0.028491
   ],
-  "intercept": -0.056325
+  "intercept": -0.149452
  },
  "rules": [
   {
@@ -5309,6 +5355,33 @@ window.MODEL = {
    ],
    "text": "Worries about the future are common. Notice the thought, name it (\"I am having the thought that...\"), and return to what you can do today.",
    "source": "R27"
+  },
+  {
+   "id": "R11",
+   "area": "Family and money",
+   "questions": [
+    "Financial_difficulty"
+   ],
+   "text": "Make a simple monthly budget, and ask your college office about scholarships, stipends or fee support. Talking about money worries with a counsellor or a trusted person also helps.",
+   "source": "R39"
+  },
+  {
+   "id": "R12",
+   "area": "Family and money",
+   "questions": [
+    "Family_conflict"
+   ],
+   "text": "When there is tension at home, pause and take a few slow breaths before reacting, and talk about one issue at a time when everyone is calm. If home ever feels unsafe, talk to someone you trust.",
+   "source": "R27"
+  },
+  {
+   "id": "R13",
+   "area": "Family and money",
+   "questions": [
+    "Parental_support_study"
+   ],
+   "text": "If you get little support for your studies at home, build support around you: a study group, a senior, a teacher or a counsellor. Tell them clearly what kind of help you need.",
+   "source": "R31"
   }
  ],
  "high_note": "Your answers suggest a high level of stress. Consider talking to someone you trust or a counsellor. Free support services in Bangladesh are listed at findahelpline.com. In an emergency call 999.",
@@ -5379,7 +5452,7 @@ window.MODEL = {
    "Recall (highest level)": "0.737 ± 0.105"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "Majority baseline",
    "Accuracy": "0.520 ± 0.006",
    "Balanced accuracy": "0.500 ± 0.000",
@@ -5388,58 +5461,58 @@ window.MODEL = {
    "Recall (highest level)": "0.000 ± 0.000"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "Logistic Regression",
-   "Accuracy": "0.732 ± 0.046",
-   "Balanced accuracy": "0.734 ± 0.046",
-   "Macro F1": "0.731 ± 0.047",
-   "AUC": "0.823 ± 0.044",
-   "Recall (highest level)": "0.776 ± 0.074"
+   "Accuracy": "0.728 ± 0.049",
+   "Balanced accuracy": "0.729 ± 0.049",
+   "Macro F1": "0.727 ± 0.049",
+   "AUC": "0.818 ± 0.042",
+   "Recall (highest level)": "0.777 ± 0.074"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "SVM",
-   "Accuracy": "0.711 ± 0.056",
-   "Balanced accuracy": "0.711 ± 0.057",
-   "Macro F1": "0.708 ± 0.058",
-   "AUC": "0.812 ± 0.055",
-   "Recall (highest level)": "0.726 ± 0.118"
+   "Accuracy": "0.711 ± 0.049",
+   "Balanced accuracy": "0.712 ± 0.049",
+   "Macro F1": "0.710 ± 0.050",
+   "AUC": "0.806 ± 0.043",
+   "Recall (highest level)": "0.741 ± 0.083"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "Random Forest",
-   "Accuracy": "0.717 ± 0.049",
-   "Balanced accuracy": "0.718 ± 0.049",
-   "Macro F1": "0.715 ± 0.050",
-   "AUC": "0.814 ± 0.040",
-   "Recall (highest level)": "0.769 ± 0.077"
+   "Accuracy": "0.717 ± 0.052",
+   "Balanced accuracy": "0.719 ± 0.051",
+   "Macro F1": "0.716 ± 0.053",
+   "AUC": "0.810 ± 0.040",
+   "Recall (highest level)": "0.766 ± 0.075"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "XGBoost",
-   "Accuracy": "0.708 ± 0.048",
-   "Balanced accuracy": "0.709 ± 0.048",
-   "Macro F1": "0.706 ± 0.048",
-   "AUC": "0.804 ± 0.038",
-   "Recall (highest level)": "0.743 ± 0.081"
+   "Accuracy": "0.701 ± 0.052",
+   "Balanced accuracy": "0.702 ± 0.052",
+   "Macro F1": "0.700 ± 0.052",
+   "AUC": "0.798 ± 0.046",
+   "Recall (highest level)": "0.733 ± 0.083"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "CatBoost",
-   "Accuracy": "0.693 ± 0.054",
-   "Balanced accuracy": "0.694 ± 0.053",
-   "Macro F1": "0.692 ± 0.054",
-   "AUC": "0.778 ± 0.053",
-   "Recall (highest level)": "0.723 ± 0.077"
+   "Accuracy": "0.707 ± 0.049",
+   "Balanced accuracy": "0.708 ± 0.048",
+   "Macro F1": "0.706 ± 0.049",
+   "AUC": "0.787 ± 0.043",
+   "Recall (highest level)": "0.721 ± 0.056"
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
    "Model": "TabPFN",
-   "Accuracy": "0.723 ± 0.054",
-   "Balanced accuracy": "0.723 ± 0.054",
-   "Macro F1": "0.722 ± 0.054",
-   "AUC": "0.818 ± 0.040",
-   "Recall (highest level)": "0.731 ± 0.085"
+   "Accuracy": "0.720 ± 0.045",
+   "Balanced accuracy": "0.721 ± 0.045",
+   "Macro F1": "0.719 ± 0.046",
+   "AUC": "0.817 ± 0.042",
+   "Recall (highest level)": "0.733 ± 0.074"
   }
  ],
  "friedman": [
@@ -5451,14 +5524,14 @@ window.MODEL = {
    "Mean Macro F1": 0.797
   },
   {
-   "Task": "B: Stress from causes (11 questions, 2 levels)",
-   "Friedman chi-square": 17.497,
-   "p-value": "0.0036",
+   "Task": "B: Stress from causes (14 questions, 2 levels)",
+   "Friedman chi-square": 14.136,
+   "p-value": "0.0148",
    "Highest mean Macro F1": "Logistic Regression",
-   "Mean Macro F1": 0.731
+   "Mean Macro F1": 0.727
   }
  ],
- "cause_note": "73.2% is the cross-validated accuracy for the fixed 11 questions, which were chosen after looking at the full data set. When the choice of questions is also repeated inside each training fold, accuracy is about 70%. The second figure is the stricter estimate.",
+ "cause_note": "72.8% is the cross-validated accuracy for the fixed 14 questions, which were chosen after looking at the full data set. When the choice of questions was also repeated inside each training fold (earlier check), accuracy was about 70%. The second figure is the stricter estimate. With the 11 questions of the 15-question version the same model reached 73.2%, so the three family and money questions add coverage, not accuracy.",
  "evidence": [
   [
    "Stress as appraisal of demands and resources; area breakdown",
@@ -5530,13 +5603,32 @@ window.MODEL = {
    ]
   ],
   [
+   "Why the sleep, social and family questions are included",
+   [
+    "R36",
+    "R37",
+    "R38",
+    "R39"
+   ]
+  ],
+  [
    "Advice shown to the user",
    [
     "R27",
     "R28",
     "R29",
     "R30",
-    "R31"
+    "R31",
+    "R39"
+   ]
+  ],
+  [
+   "Method for checking how easy the app is to use (System Usability Scale)",
+   [
+    "R40",
+    "R41",
+    "R42",
+    "R43"
    ]
   ]
  ],
@@ -5575,7 +5667,15 @@ window.MODEL = {
   "R32": "N. Hollmann, S. Müller, L. Purucker, A. Krishnakumar, M. Körfer, S. B. Hoo, R. T. Schirrmeister, and F. Hutter, \"Accurate predictions on small data with a tabular foundation model,\" Nature, vol. 637, no. 8045, pp. 319-326, 2025, doi: 10.1038/s41586-024-08328-6.",
   "R33": "L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, \"CatBoost: Unbiased boosting with categorical features,\" in Adv. Neural Inf. Process. Syst., vol. 31, 2018.",
   "R34": "S. Cohen and G. Williamson, \"Perceived stress in a probability sample of the United States,\" in The Social Psychology of Health: Claremont Symposium on Applied Social Psychology, S. Spacapan and S. Oskamp, Eds. Newbury Park, CA, USA: Sage, 1988, pp. 31-67.",
-  "R35": "E.-H. Lee, \"Review of the psychometric evidence of the Perceived Stress Scale,\" Asian Nurs. Res., vol. 6, no. 4, pp. 121-127, 2012, doi: 10.1016/j.anr.2012.08.004."
+  "R35": "E.-H. Lee, \"Review of the psychometric evidence of the Perceived Stress Scale,\" Asian Nurs. Res., vol. 6, no. 4, pp. 121-127, 2012, doi: 10.1016/j.anr.2012.08.004.",
+  "R36": "M. Gardani, D. R. R. Bradford, K. Russell, S. Allan, L. Beattie, J. G. Ellis, and U. Akram, \"A systematic review and meta-analysis of poor sleep, insomnia symptoms and stress in undergraduate students,\" Sleep Med. Rev., vol. 61, Art. no. 101565, 2022, doi: 10.1016/j.smrv.2021.101565.",
+  "R37": "L. Ruihua, N. C. Hassan, Z. Qiuxia, O. Sha, and D. Jingyi, \"A systematic review on the impact of social support on college students' wellbeing and mental health,\" PLoS One, vol. 20, no. 7, Art. no. e0325212, 2025, doi: 10.1371/journal.pone.0325212.",
+  "R38": "A. Muyeed, R. Rahman, S. I. Suchi, K. Ahmed, and T. A. Tithi, \"Sleep quality and psychological distress among Bangladeshi medical students: Prevalence, predictors, and sex-institutional differences,\" Glob. Epidemiol., vol. 11, Art. no. 100243, 2026, doi: 10.1016/j.gloepi.2026.100243.",
+  "R39": "J. Russell, K. Austin, K. E. Charlton, E. O. Igwe, K. Kent, K. Lambert, G. O'Flynn, Y. Probst, K. Walton, and A. T. McMahon, \"Exploring financial challenges and university support systems for student financial well-being: A scoping review,\" Int. J. Environ. Res. Public Health, vol. 22, no. 3, Art. no. 356, 2025, doi: 10.3390/ijerph22030356.",
+  "R40": "J. Brooke, \"SUS: A 'quick and dirty' usability scale,\" in Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and A. L. McClelland, Eds. London, U.K.: Taylor & Francis, 1996, pp. 189-194.",
+  "R41": "J. R. Lewis, \"The System Usability Scale: Past, present, and future,\" Int. J. Hum.-Comput. Interact., vol. 34, no. 7, pp. 577-590, 2018, doi: 10.1080/10447318.2018.1455307.",
+  "R42": "J. Brooke, \"SUS: A retrospective,\" J. Usability Stud., vol. 8, no. 2, pp. 29-40, 2013.",
+  "R43": "T. Susanto, H. D. Windarwati, N. A. L. Ati, R. Istifada, L. Armaijn, A. E. Pranata, H. E. Nihayati, M. Dwidiyanti, T. Marliana, E. Fahamsyah, Slamin, and Y. Arihandayani, \"Feasibility and acceptability of the SISKA system for continuous student emotional and mental health guidance: Mixed methods study,\" JMIR Hum. Factors, vol. 13, Art. no. e87647, 2026, doi: 10.2196/87647."
  },
  "helpline_sources": [
   "Support services in Bangladesh: Find A Helpline, https://findahelpline.com/countries/bd",
