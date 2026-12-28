@@ -693,7 +693,29 @@ header.hidden {
   margin: 0 0 4px;
 }
 
+.feedback {
+  margin-top: 28px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.feedback-link {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: var(--head);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.feedback-link:hover {
+  background: var(--accent-dark);
+}
+
 @media print {
+  .feedback,
   header,
   footer,
   #form,

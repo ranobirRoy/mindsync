@@ -3,6 +3,10 @@
 // The scoring follows the same steps as logic.py in the Streamlit version.
 const M = window.MODEL;
 
+// Link of the usability form (Google Form with the System Usability Scale). Paste the link between the quotes.
+// While it is empty the "Rate this app" button is not shown. Only the link is opened; no answer or result is passed on.
+const FEEDBACK_FORM_URL = "";
+
 // Step 1: Scoring.
 function areaLabel(share) { return share < 1 / 3 ? "Low" : share < 2 / 3 ? "Moderate" : "High"; }
 
@@ -128,6 +132,15 @@ document.getElementById("form").addEventListener("submit", ev => {
   showResult(assess(pss, causes), person);
 });
 
+function feedbackBlock() {
+  if (!/^https:\/\//.test(FEEDBACK_FORM_URL)) return "";
+  return `<div class="feedback">
+      <h2>Was this app easy to use?</h2>
+      <p>Answer a short form about the app. It takes about two minutes and does not ask for your name or your result.</p>
+      <a class="feedback-link" href="${esc(FEEDBACK_FORM_URL)}" target="_blank" rel="noopener noreferrer">Rate this app</a>
+    </div>`;
+}
+
 function showResult(r, person = {}) {
   const text = M.short_names;
   const maxAbs = Math.max(...Object.values(r.shap).map(Math.abs));
@@ -156,7 +169,7 @@ function showResult(r, person = {}) {
       <div class="card"><div class="label">Stress level (PSS-4 screening)</div><div class="value ${r.level_name}">${r.level_name}</div>
         <div class="small">PSS-4 score ${r.pss4_total} of 16. Model confidence: ${M.level3_names.map((n, i) => `${n} ${pct(r.level_prob[i])}`).join(", ")}</div></div>
       <div class="card"><div class="label">Stress from your life situation</div><div class="value ${r.cause_label}">${r.cause_label}</div>
-        <div class="small">Chance of higher stress: ${pct(r.p_higher)} (Logistic Regression on the 11 questions in Part 2)</div></div>
+        <div class="small">Chance of higher stress: ${pct(r.p_higher)} (Logistic Regression on the 14 questions in Part 2)</div></div>
     </div>
     <p class="note">The two estimates use different questions, so they can disagree: the first reads how you have felt in the last month, the second looks only at your life situation.</p>
     ${r.high_note ? `<div class="alert">${esc(r.high_note)}</div>` : ""}
@@ -164,6 +177,7 @@ function showResult(r, person = {}) {
     <h2>Which answers moved the result</h2>${shapRows}
     <p class="note">Red bars pushed the estimate towards higher stress, green bars towards lower stress (SHAP values of the Logistic Regression model, log-odds).</p>
     <h2>What may help</h2>${tips}`;
+  box.innerHTML += feedbackBlock();
   box.innerHTML += `<p class="safety print-only">${esc(M.safety)}</p>`;
   box.hidden = false;
   // The browser's own print dialog saves the page as a PDF ("Save as PDF").
