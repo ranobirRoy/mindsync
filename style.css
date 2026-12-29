@@ -303,6 +303,10 @@ input:focus-visible {
   margin: 2px 0 4px;
 }
 
+.card .plain {
+  margin: 4px 0 8px;
+}
+
 .card .small {
   color: var(--muted);
   font-size: 14px;

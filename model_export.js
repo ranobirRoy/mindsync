@@ -1,5 +1,5 @@
 window.MODEL = {
- "version": "MindSync App 18v2 (18 questions; models and results from UI_Thesis_Code_18v2, Reference_List_18v2)",
+ "version": "MindSync App 18v2.2 (18 questions; models and results from UI_Thesis_Code_18v2.2, Reference_List_18v2.2)",
  "pss_options": [
   "Never",
   "Almost never",
@@ -5590,9 +5590,10 @@ window.MODEL = {
    ]
   ],
   [
-   "Statistical comparison of models (Friedman test)",
+   "Statistical tests (Friedman test, chi-square test; SciPy library)",
    [
-    "R25"
+    "R25",
+    "R44"
    ]
   ],
   [
@@ -5675,7 +5676,8 @@ window.MODEL = {
   "R40": "J. Brooke, \"SUS: A 'quick and dirty' usability scale,\" in Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and A. L. McClelland, Eds. London, U.K.: Taylor & Francis, 1996, pp. 189-194.",
   "R41": "J. R. Lewis, \"The System Usability Scale: Past, present, and future,\" Int. J. Hum.-Comput. Interact., vol. 34, no. 7, pp. 577-590, 2018, doi: 10.1080/10447318.2018.1455307.",
   "R42": "J. Brooke, \"SUS: A retrospective,\" J. Usability Stud., vol. 8, no. 2, pp. 29-40, 2013.",
-  "R43": "T. Susanto, H. D. Windarwati, N. A. L. Ati, R. Istifada, L. Armaijn, A. E. Pranata, H. E. Nihayati, M. Dwidiyanti, T. Marliana, E. Fahamsyah, Slamin, and Y. Arihandayani, \"Feasibility and acceptability of the SISKA system for continuous student emotional and mental health guidance: Mixed methods study,\" JMIR Hum. Factors, vol. 13, Art. no. e87647, 2026, doi: 10.2196/87647."
+  "R43": "T. Susanto, H. D. Windarwati, N. A. L. Ati, R. Istifada, L. Armaijn, A. E. Pranata, H. E. Nihayati, M. Dwidiyanti, T. Marliana, E. Fahamsyah, Slamin, and Y. Arihandayani, \"Feasibility and acceptability of the SISKA system for continuous student emotional and mental health guidance: Mixed methods study,\" JMIR Hum. Factors, vol. 13, Art. no. e87647, 2026, doi: 10.2196/87647.",
+  "R44": "P. Virtanen et al., \"SciPy 1.0: Fundamental algorithms for scientific computing in Python,\" Nat. Methods, vol. 17, no. 3, pp. 261-272, 2020, doi: 10.1038/s41592-019-0686-2."
  },
  "helpline_sources": [
   "Support services in Bangladesh: Find A Helpline, https://findahelpline.com/countries/bd",
