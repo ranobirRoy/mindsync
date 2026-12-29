@@ -188,7 +188,7 @@ function showResult(r, person = {}) {
   box.hidden = false;
   // The browser's own print dialog saves the page as a PDF ("Save as PDF").
   document.getElementById("download_pdf").addEventListener("click", () => {
-    // Inside an embedded viewer (such as the claude.ai preview) printing is blocked, so say so instead of doing nothing.
+    // Inside an embedded viewer printing is blocked, so say so instead of doing nothing.
     if (window.self !== window.top) {
       document.getElementById("pdf_note").hidden = false;
       return;
