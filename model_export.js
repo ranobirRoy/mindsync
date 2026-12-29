@@ -1,5 +1,5 @@
 window.MODEL = {
- "version": "MindSync App 18v2 (18 questions; models and results from UI_Thesis_Code_18v2, Reference_List_18v2)",
+ "version": "MindSync App 18v2.1 (18 questions; models and results from UI_Thesis_Code_18v2.1, Reference_List_18v2.1)",
  "pss_options": [
   "Never",
   "Almost never",

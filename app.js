@@ -141,6 +141,9 @@ function feedbackBlock() {
     </div>`;
 }
 
+// Plain words for the one-line explanation under the stress level.
+const LEVEL_WORDS = { Low: "low", Moderate: "medium", High: "high" };
+
 function showResult(r, person = {}) {
   const text = M.short_names;
   const maxAbs = Math.max(...Object.values(r.shap).map(Math.abs));
@@ -167,6 +170,7 @@ function showResult(r, person = {}) {
     <div class="person">${details}<div><span>Date</span>${today}</div></div>
     <div class="cards">
       <div class="card"><div class="label">Stress level (PSS-4 screening)</div><div class="value ${r.level_name}">${r.level_name}</div>
+        <div class="plain">Your answers suggest a ${LEVEL_WORDS[r.level_name]} level of stress in the last month. This is not a diagnosis.</div>
         <div class="small">PSS-4 score ${r.pss4_total} of 16. Model confidence: ${M.level3_names.map((n, i) => `${n} ${pct(r.level_prob[i])}`).join(", ")}</div></div>
       <div class="card"><div class="label">Stress from your life situation</div><div class="value ${r.cause_label}">${r.cause_label}</div>
         <div class="small">Chance of higher stress: ${pct(r.p_higher)} (Logistic Regression on the 14 questions in Part 2)</div></div>
